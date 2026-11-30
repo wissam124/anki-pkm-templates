@@ -2,7 +2,7 @@
 
 This repository contains the source and generated files for the PKM SJ Basic,
 Cloze, Math, and Programming card templates. Each note type has one shared HTML
-template pair and separate Minimal, Solarized, and Nord stylesheets.
+template pair and separate Minimal, Solarized, Nord, and Sage and Cream stylesheets.
 
 ## Generate the templates
 
@@ -16,6 +16,9 @@ It writes all copy-ready files to:
 
 - `templates/` for Anki's Front Template and Back Template boxes.
 - `styles/css/` for Anki's Styling box.
+- `previews/` for browser previews with sample fields. Open any preview to
+  switch themes, toggle night mode, or visit the opposite side of the card.
+  These pages demonstrate the layout without Anki's rendering engine or add-ons.
 
 The generator uses only the Python standard library. To verify that committed
 outputs still match their sources without changing files, run:
@@ -56,12 +59,12 @@ First copy the HTML pair for the note type:
 
 Then choose one stylesheet for that note type:
 
-| Note type | Minimal | Solarized | Nord |
-| --- | --- | --- | --- |
-| Basic | `styles/css/pkm-sj-basic-minimal.css` | `styles/css/pkm-sj-basic-solarized.css` | `styles/css/pkm-sj-basic-nord.css` |
-| Cloze | `styles/css/pkm-sj-cloze-minimal.css` | `styles/css/pkm-sj-cloze-solarized.css` | `styles/css/pkm-sj-cloze-nord.css` |
-| Math | `styles/css/pkm-sj-math-minimal.css` | `styles/css/pkm-sj-math-solarized.css` | `styles/css/pkm-sj-math-nord.css` |
-| Programming | `styles/css/pkm-sj-programming-minimal.css` | `styles/css/pkm-sj-programming-solarized.css` | `styles/css/pkm-sj-programming-nord.css` |
+| Note type | Minimal | Solarized | Nord | Sage and Cream |
+| --- | --- | --- | --- | --- |
+| Basic | `styles/css/pkm-sj-basic-minimal.css` | `styles/css/pkm-sj-basic-solarized.css` | `styles/css/pkm-sj-basic-nord.css` | `styles/css/pkm-sj-basic-sage-cream.css` |
+| Cloze | `styles/css/pkm-sj-cloze-minimal.css` | `styles/css/pkm-sj-cloze-solarized.css` | `styles/css/pkm-sj-cloze-nord.css` | `styles/css/pkm-sj-cloze-sage-cream.css` |
+| Math | `styles/css/pkm-sj-math-minimal.css` | `styles/css/pkm-sj-math-solarized.css` | `styles/css/pkm-sj-math-nord.css` | `styles/css/pkm-sj-math-sage-cream.css` |
+| Programming | `styles/css/pkm-sj-programming-minimal.css` | `styles/css/pkm-sj-programming-solarized.css` | `styles/css/pkm-sj-programming-nord.css` | `styles/css/pkm-sj-programming-sage-cream.css` |
 
 Changing theme requires replacing only the content of Anki's Styling box; the
 front and back templates stay the same.

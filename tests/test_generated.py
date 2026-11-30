@@ -46,7 +46,7 @@ class GeneratedOutputTests(unittest.TestCase):
         for path, content in self.generated.items():
             if path.suffix != ".html":
                 continue
-            script = content.split("<script>", 1)[1].split("</script>", 1)[0]
+            script = "\n".join(re.findall(r"<script>(.*?)</script>", content, re.S))
             with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as handle:
                 handle.write(script)
                 handle.flush()
