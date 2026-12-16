@@ -106,3 +106,16 @@ The shared size defaults can be adjusted independently with
 
 Fields preserve the natural size of wide content, including MathJax equations,
 and provide horizontal scrolling when it does not fit within the card.
+
+## Programming syntax highlighting
+
+Copy `media/_highlight.min.js` and `media/_highlight.css` to your Anki
+profile's `collection.media` folder, then update both Programming templates
+and the matching stylesheet. Sync media to AnkiDroid for offline use.
+The templates read Org's language class (for example `src-python`) and
+highlight supported languages using the bundled GitHub Dark theme. You can
+omit Org's `-n` switch. Existing line-number spans are removed from the rendered
+block when highlighting runs.
+
+The media assets come from Highlight.js 11.12.0. Its license is in
+`media/LICENSE-highlightjs`.

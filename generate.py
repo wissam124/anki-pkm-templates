@@ -58,14 +58,16 @@ def preview(template: str, name: str, fingerprint: str) -> str:
         "edit:cloze:Text": 'An L-smooth function has an <span class="cloze">'
         + ("[…]" if side == "front" else "L-Lipschitz gradient") + "</span>.",
         "Extra": "The bound controls how quickly the gradient can change.",
-        "Question Source Code": "<pre>def square(x):\n    return x * x</pre>",
-        "Answer Source Code": "<pre>assert square(3) == 9</pre>",
+        "Question Source Code": '<pre class="src-python"><code>def square(x):<br>    return x * x</code></pre>',
+        "Answer Source Code": '<pre class="src-python"><code>assert square(3) == 9</code></pre>',
     }
     if variant == "programming":
         samples["edit:Front"] = "What does square(3) return?"
         samples["edit:Back"] = "It returns <code>9</code>."
     card = re.sub(r"{{[#/][^{}]+}}", "", template)
     card = re.sub(r"{{([^{}]+)}}", lambda match: samples[match[1]], card)
+    if variant == "programming":
+        card = card.replace('"_highlight', '"../media/_highlight')
     options = "\n".join(
         f'<option value="../styles/css/pkm-sj-{variant}-{theme}.css"'
         f'{" selected" if theme == "sage-cream" else ""}>{theme.replace("-", " ").title()}</option>'
@@ -119,7 +121,11 @@ def outputs() -> dict[Path, str]:
             f"<!-- PKM SJ artifact: {output_name}; build: {fingerprint}; "
             f"{GENERATED_MARKER} -->\n"
         )
-        template = source.replace("<!-- @enhance -->", script)
+        enhancement = script
+        if source_name.startswith("programming-"):
+            highlighting = read(SOURCE / "templates" / "highlight.js")
+            enhancement = script.removesuffix("</script>") + highlighting + "</script>"
+        template = source.replace("<!-- @enhance -->", enhancement)
         generated[ROOT / "templates" / output_name] = header + template
         generated[ROOT / "previews" / output_name] = preview(
             template, output_name, fingerprint

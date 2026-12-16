@@ -32,6 +32,15 @@
   white-space: inherit;
 }
 
+/* Match the bundled GitHub Dark token colors in either card mode. */
+.prettify-code pre > code.hljs {
+  background: #0d1117;
+  color: #c9d1d9;
+  border-radius: 0.25em;
+  padding: 0.6em;
+  white-space: pre;
+}
+
 @media (max-width: 40em) {
   .prettify-code {
     margin: 0 1em 1em;
