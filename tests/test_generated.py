@@ -31,6 +31,24 @@ class GeneratedOutputTests(unittest.TestCase):
             build_ids.add(match.group(1))
         self.assertEqual(len(build_ids), 1)
 
+    def test_type_label_is_on_the_statement_field(self) -> None:
+        expected = {
+            "pkm-sj-basic-front.html": None,
+            "pkm-sj-basic-back.html": "back",
+            "pkm-sj-math-front.html": None,
+            "pkm-sj-math-back.html": "back",
+            "pkm-sj-cloze-front.html": "front",
+            "pkm-sj-cloze-back.html": "front",
+            "pkm-sj-programming-front.html": None,
+            "pkm-sj-programming-back.html": None,
+        }
+        for name, field in expected.items():
+            content = self.generated[generate.ROOT / "templates" / name]
+            labelled = re.findall(
+                r'prettify-field--(\w+)" data-tags="{{Tags}}"', content
+            )
+            self.assertEqual(labelled, [field] if field else [], name)
+
     def test_only_marked_files_are_generator_owned(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

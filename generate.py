@@ -52,7 +52,8 @@ def preview(template: str, name: str, fingerprint: str) -> str:
         "Deck": "Study::Machine Learning",
         "Source": "Optimisation pour ML",
         "Section": "Descente de gradient",
-        "clickable:Tags": "ml::optimization revision",
+        "Tags": "ml::optimization type::def revision",
+        "clickable:Tags": "ml::optimization type::def revision",
         "edit:Front": "What does it mean for a function to be L-smooth?",
         "edit:Back": "Its gradient is L-Lipschitz: ‖∇f(x) − ∇f(y)‖ ≤ L‖x − y‖.",
         "edit:cloze:Text": 'An L-smooth function has an <span class="cloze">'

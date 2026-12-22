@@ -6,7 +6,7 @@
     {{#Section}}<div class="prettify-metadata__section">{{Section}}</div>{{/Section}}
   </div>
   {{#Tags}}<div class="prettify-tags" data-prettify-order="20">{{clickable:Tags}}</div>{{/Tags}}
-  <div class="prettify-field prettify-field--front" data-prettify-order="1">{{edit:cloze:Text}}</div>
+  <div class="prettify-field prettify-field--front" data-tags="{{Tags}}" data-prettify-order="1">{{edit:cloze:Text}}</div>
   {{#Extra}}
   <hr class="prettify-divider" id="answer" data-prettify-order="2" />
   <div class="prettify-field prettify-field--back" data-prettify-order="3">{{Extra}}</div>

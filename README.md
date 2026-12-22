@@ -107,6 +107,14 @@ The shared size defaults can be adjusted independently with
 Fields preserve the natural size of wide content, including MathJax equations,
 and provide horizontal scrolling when it does not fit within the card.
 
+## Result type labels
+
+Basic, Math, and Cloze cards show a bold label above the statement, taken from
+the note's tag: `type::def` (Def.), `type::thm` (Thm.), `type::prop` (Prop.),
+`type::lemma` (Lem.), and `type::cor` (Cor.). Other tags show no label. It
+appears on the answer of Basic and Math cards, and on the text of Cloze cards
+(both sides). Edit the labels in `src/styles/base.css`.
+
 ## Programming syntax highlighting
 
 Copy `media/_highlight.min.js` and `media/_highlight.css` to your Anki

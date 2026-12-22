@@ -46,6 +46,20 @@
   font-size: var(--font-size-answer);
 }
 
+/* Name the kind of result, like a LaTeX theorem environment, from its type::
+   tag. Templates put data-tags on the field that holds the statement. */
+[data-tags~="type::def"]::before { content: "Def."; }
+[data-tags~="type::thm"]::before { content: "Thm."; }
+[data-tags~="type::prop"]::before { content: "Prop."; }
+[data-tags~="type::lemma"]::before { content: "Lem."; }
+[data-tags~="type::cor"]::before { content: "Cor."; }
+
+[data-tags]::before {
+  color: var(--text-fg);
+  display: block;
+  font-weight: 700;
+}
+
 .prettify-deck,
 .prettify-metadata,
 .prettify-tags {
