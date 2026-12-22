@@ -25,7 +25,7 @@ class GeneratedOutputTests(unittest.TestCase):
     def test_generated_artifacts_identify_themselves(self) -> None:
         build_ids = set()
         for path, content in self.generated.items():
-            self.assertIn(f"PKM SJ artifact: {path.name}", content)
+            self.assertIn(f"PKM artifact: {path.name}", content)
             match = re.search(r"build: ([0-9a-f]{12})", content[:512])
             self.assertIsNotNone(match, path)
             build_ids.add(match.group(1))
@@ -33,19 +33,19 @@ class GeneratedOutputTests(unittest.TestCase):
 
     def test_type_label_is_on_the_statement_field(self) -> None:
         expected = {
-            "pkm-sj-basic-front.html": None,
-            "pkm-sj-basic-back.html": "back",
-            "pkm-sj-math-front.html": None,
-            "pkm-sj-math-back.html": "back",
-            "pkm-sj-cloze-front.html": "front",
-            "pkm-sj-cloze-back.html": "front",
-            "pkm-sj-programming-front.html": None,
-            "pkm-sj-programming-back.html": None,
+            "pkm-basic-front.html": None,
+            "pkm-basic-back.html": "back",
+            "pkm-math-front.html": None,
+            "pkm-math-back.html": "back",
+            "pkm-cloze-front.html": "front",
+            "pkm-cloze-back.html": "front",
+            "pkm-programming-front.html": None,
+            "pkm-programming-back.html": None,
         }
         for name, field in expected.items():
             content = self.generated[generate.ROOT / "templates" / name]
             labelled = re.findall(
-                r'prettify-field--(\w+)" data-tags="{{Tags}}"', content
+                r'pkm-field--(\w+)" data-tags="{{Tags}}"', content
             )
             self.assertEqual(labelled, [field] if field else [], name)
 

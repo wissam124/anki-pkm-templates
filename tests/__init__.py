@@ -1,1 +1,1 @@
-"""Regression tests for generated PKM SJ artifacts."""
+"""Regression tests for generated PKM artifacts."""

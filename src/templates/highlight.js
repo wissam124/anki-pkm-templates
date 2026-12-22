@@ -1,6 +1,6 @@
 
   (() => {
-    const blocks = document.querySelectorAll(".prettify-code pre > code");
+    const blocks = document.querySelectorAll(".pkm-code pre > code");
     if (!blocks.length) return;
 
     function highlightBlocks() {

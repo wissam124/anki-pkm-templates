@@ -61,9 +61,9 @@
   --code-border: #4c566a;
 }
 
-.prettify-tag { font-style: italic; }
+.pkm-tag { font-style: italic; }
 
-.prettify-divider:not(.prettify-divider--extra) {
+.pkm-divider:not(.pkm-divider--extra) {
   border-bottom-style: solid;
 }
 

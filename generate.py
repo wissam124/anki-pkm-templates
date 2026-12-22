@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the copy-ready PKM SJ Anki templates and styles."""
+"""Generate the copy-ready PKM Anki templates and styles."""
 
 from __future__ import annotations
 
@@ -14,14 +14,14 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "src"
 
 TEMPLATES = {
-    "pkm-sj-basic-front.html": "basic-front.html",
-    "pkm-sj-basic-back.html": "basic-back.html",
-    "pkm-sj-cloze-front.html": "cloze-front.html",
-    "pkm-sj-cloze-back.html": "cloze-back.html",
-    "pkm-sj-math-front.html": "math-front.html",
-    "pkm-sj-math-back.html": "math-back.html",
-    "pkm-sj-programming-front.html": "programming-front.html",
-    "pkm-sj-programming-back.html": "programming-back.html",
+    "pkm-basic-front.html": "basic-front.html",
+    "pkm-basic-back.html": "basic-back.html",
+    "pkm-cloze-front.html": "cloze-front.html",
+    "pkm-cloze-back.html": "cloze-back.html",
+    "pkm-math-front.html": "math-front.html",
+    "pkm-math-back.html": "math-back.html",
+    "pkm-programming-front.html": "programming-front.html",
+    "pkm-programming-back.html": "programming-back.html",
 }
 
 THEMES = ("minimal", "solarized", "nord", "sage-cream")
@@ -46,7 +46,7 @@ def build_id() -> str:
 
 
 def preview(template: str, name: str, fingerprint: str) -> str:
-    variant, side = name.removeprefix("pkm-sj-").removesuffix(".html").rsplit("-", 1)
+    variant, side = name.removeprefix("pkm-").removesuffix(".html").rsplit("-", 1)
     title = f"{variant.title()} · {side.title()}"
     samples = {
         "Deck": "Study::Machine Learning",
@@ -70,18 +70,18 @@ def preview(template: str, name: str, fingerprint: str) -> str:
     if variant == "programming":
         card = card.replace('"_highlight', '"../media/_highlight')
     options = "\n".join(
-        f'<option value="../styles/css/pkm-sj-{variant}-{theme}.css"'
+        f'<option value="../styles/css/pkm-{variant}-{theme}.css"'
         f'{" selected" if theme == "sage-cream" else ""}>{theme.replace("-", " ").title()}</option>'
         for theme in THEMES
     )
     return f"""<!doctype html>
-<!-- PKM SJ artifact: {name}; build: {fingerprint}; {GENERATED_MARKER} -->
+<!-- PKM artifact: {name}; build: {fingerprint}; {GENERATED_MARKER} -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} preview</title>
-  <link id="theme" rel="stylesheet" href="../styles/css/pkm-sj-{variant}-sage-cream.css">
+  <link id="theme" rel="stylesheet" href="../styles/css/pkm-{variant}-sage-cream.css">
   <style>
     .preview-controls {{ max-width: 40rem; margin: 1rem auto; padding: .65rem;
       background: var(--card-bg); color: var(--text-fg); font: 14px system-ui; }}
@@ -93,7 +93,7 @@ def preview(template: str, name: str, fingerprint: str) -> str:
     <strong>{title}</strong>
     <label>Theme <select id="palette">{options}</select></label>
     <label><input type="checkbox" id="night"> Night mode</label>
-    <a href="pkm-sj-{variant}-{'back' if side == 'front' else 'front'}.html">Show {'back' if side == 'front' else 'front'}</a>
+    <a href="pkm-{variant}-{'back' if side == 'front' else 'front'}.html">Show {'back' if side == 'front' else 'front'}</a>
   </nav>
 {card}
   <script>
@@ -119,7 +119,7 @@ def outputs() -> dict[Path, str]:
         if source.count("<!-- @enhance -->") != 1:
             raise ValueError(f"{source_name}: expected exactly one enhancement placeholder")
         header = (
-            f"<!-- PKM SJ artifact: {output_name}; build: {fingerprint}; "
+            f"<!-- PKM artifact: {output_name}; build: {fingerprint}; "
             f"{GENERATED_MARKER} -->\n"
         )
         enhancement = script
@@ -135,10 +135,10 @@ def outputs() -> dict[Path, str]:
     base = read(SOURCE / "styles" / "base.css")
     for variant in VARIANTS:
         for theme in THEMES:
-            output_name = f"pkm-sj-{variant}-{theme}.css"
+            output_name = f"pkm-{variant}-{theme}.css"
             parts = [
                 (
-                    f"/* PKM SJ artifact: {output_name}; build: {fingerprint}; "
+                    f"/* PKM artifact: {output_name}; build: {fingerprint}; "
                     f"{GENERATED_MARKER} */\n"
                 ),
                 base,
@@ -154,10 +154,10 @@ def validate(generated: dict[Path, str]) -> list[str]:
     errors = []
     for path, content in generated.items():
         if path.parent == ROOT / "previews":
-            if "{{" in content or f"PKM SJ artifact: {path.name}" not in content:
+            if "{{" in content or f"PKM artifact: {path.name}" not in content:
                 errors.append(f"{path}: invalid preview markup")
         elif path.suffix == ".html":
-            if f"PKM SJ artifact: {path.name}" not in content:
+            if f"PKM artifact: {path.name}" not in content:
                 errors.append(f"{path}: missing artifact identity")
             if "<!-- @enhance -->" in content:
                 errors.append(f"{path}: unresolved enhancement placeholder")
@@ -175,20 +175,20 @@ def validate(generated: dict[Path, str]) -> list[str]:
                     break
             if stack:
                 errors.append(f"{path}: unclosed Anki conditional {stack[-1]}")
-            orders = re.findall(r'data-prettify-order="([^"]+)"', content)
+            orders = re.findall(r'data-pkm-order="([^"]+)"', content)
             if any(not order.isdigit() for order in orders):
-                errors.append(f"{path}: non-numeric data-prettify-order")
+                errors.append(f"{path}: non-numeric data-pkm-order")
             if len(orders) != len(set(orders)):
-                errors.append(f"{path}: duplicate data-prettify-order")
-            for required in ("prettify-flashcard", "prettify-deck", "prettify-field--front"):
+                errors.append(f"{path}: duplicate data-pkm-order")
+            for required in ("pkm-flashcard", "pkm-deck", "pkm-field--front"):
                 if required not in content:
                     errors.append(f"{path}: missing {required}")
-            if path.name.endswith("-back.html") and "prettify-divider" not in content:
+            if path.name.endswith("-back.html") and "pkm-divider" not in content:
                 errors.append(f"{path}: missing answer divider")
             if "cloze" in path.name and "{{edit:cloze:Text}}" not in content:
                 errors.append(f"{path}: missing editable cloze field")
         elif path.suffix == ".css":
-            if f"PKM SJ artifact: {path.name}" not in content:
+            if f"PKM artifact: {path.name}" not in content:
                 errors.append(f"{path}: missing artifact identity")
             for required in (".card.night_mode", ".card.nightMode", "img.latex"):
                 if required not in content:

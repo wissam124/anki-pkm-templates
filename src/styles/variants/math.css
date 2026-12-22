@@ -1,15 +1,15 @@
 /* Math card */
-.prettify-field--extra {
+.pkm-field--extra {
   color: var(--text-fg-faint);
   font-size: var(--font-size-extra);
   margin-top: 0;
 }
 
-.prettify-divider--extra {
+.pkm-divider--extra {
   border-bottom-color: var(--text-bg-selected);
   margin: 0 2em 1em;
 }
 
 @media (max-width: 40em) {
-  .prettify-divider--extra { margin: 0 1em 1em; }
+  .pkm-divider--extra { margin: 0 1em 1em; }
 }

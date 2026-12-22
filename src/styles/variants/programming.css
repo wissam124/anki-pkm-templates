@@ -1,5 +1,5 @@
 /* Programming card */
-.prettify-code {
+.pkm-code {
   background: var(--code-bg);
   border: 1px solid var(--code-border);
   border-radius: 0.25em;
@@ -18,13 +18,13 @@
   width: calc(100% - 4em);
 }
 
-.prettify-code .org-src-container,
-.prettify-code pre {
+.pkm-code .org-src-container,
+.pkm-code pre {
   margin: 0;
 }
 
-.prettify-code pre,
-.prettify-code code {
+.pkm-code pre,
+.pkm-code code {
   background: transparent;
   font: inherit;
   overflow-wrap: normal;
@@ -33,7 +33,7 @@
 }
 
 /* Match the bundled GitHub Dark token colors in either card mode. */
-.prettify-code pre > code.hljs {
+.pkm-code pre > code.hljs {
   background: #0d1117;
   color: #c9d1d9;
   border-radius: 0.25em;
@@ -42,7 +42,7 @@
 }
 
 @media (max-width: 40em) {
-  .prettify-code {
+  .pkm-code {
     margin: 0 1em 1em;
     max-width: calc(100% - 2em);
     width: calc(100% - 2em);
